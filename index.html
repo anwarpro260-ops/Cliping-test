@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121a">
+  <meta name="description" content="AI Clips Finder - اكتشاف أفضل لحظات البثوث من YouTube وKick">
+  <title>AI Clips Finder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">✦</div>
+      <div><p class="eyebrow">مشروع تجريبي</p><h1>AI Clips Finder</h1></div>
+      <span class="version">نسخة أولى</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">اكتشف اللحظات المهمة</p>
+      <h2>دخل رابط البث، وخلي النظام يحدد لك فين كاينين أفضل الكليبات.</h2>
+      <p class="muted">الهدف هو إظهار توقيت بداية ونهاية كل لقطة، مع سبب اختيارها، بلا ما تحتاج تحمّل الفيديو.</p>
+    </section>
+    <section class="panel" aria-labelledby="link-title">
+      <label id="link-title" for="video-url">رابط YouTube أو Kick</label>
+      <input id="video-url" type="url" inputmode="url" placeholder="https://www.youtube.com/... أو https://kick.com/..." autocomplete="url">
+      <button id="analyze-button" type="button">تحقق من الرابط</button>
+      <p id="form-message" class="form-message" role="status" aria-live="polite">ألصق الرابط هنا للبدء.</p>
+    </section>
+    <section class="panel workflow">
+      <div class="section-heading"><h3>كيفاش غادي يخدم؟</h3><span class="tag">الخطة</span></div>
+      <ol>
+        <li><span>01</span><div><strong>قراءة التفاعل</strong><p>رصد ارتفاع عدد رسائل الشات وسرعة التعليقات.</p></div></li>
+        <li><span>02</span><div><strong>فهم اللحظة</strong><p>تحليل الكلام والصوت والسياق باش ما نعتمدوش على التعليقات بوحدها.</p></div></li>
+        <li><span>03</span><div><strong>ترتيب الكليبات</strong><p>إظهار البداية والنهاية ودرجة التفاعل وسبب الترشيح.</p></div></li>
+      </ol>
+    </section>
+    <section class="notice">
+      <strong>مهم: التحليل الحقيقي مازال ما تفعّلش.</strong>
+      <p>هاد النسخة كتتحقق غير من شكل الرابط. جلب الشات وتحليل البث يحتاج خادماً خلفياً وربطاً رسمياً ومصرحاً به مع المنصة. ما تدخلش كلمة السر أو cookies ديالك هنا.</p>
+    </section>
+    <footer>AI Clips Finder · Prototype</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
