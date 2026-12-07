@@ -1,39 +1,34 @@
 # AI Clips Finder
 
-A mobile-friendly web app prototype for finding high-engagement moments in YouTube and Kick livestreams and recordings.
+A mobile-friendly prototype that finds candidate highlight moments from YouTube live-chat activity.
 
-## Current status
+## Current implementation
 
-This first version is a **frontend prototype only**. It validates YouTube/Kick links and explains the workflow. It does not yet fetch videos, read chat, detect highlights, or generate clips.
+- Mobile-first Arabic web interface.
+- Python/FastAPI backend.
+- YouTube Data API integration for currently active live chats.
+- Chat-density scoring in 60-second windows.
+- Candidate timestamps with message counts, scores, reasons, and links to the original video position.
+- Render deployment blueprint.
 
-## Planned workflow
+## Deploy the backend
 
-1. Paste a YouTube or Kick URL.
-2. Identify the platform and content type.
-3. Collect chat activity through authorized official integrations where available.
-4. Analyze speech/audio and available video signals.
-5. Rank candidate moments and return timestamps with reasons and links to original playback positions.
+1. Create a YouTube Data API v3 project/key in Google Cloud Console.
+2. On Render, create a new Blueprint and select this repository.
+3. Add the secret environment variable `YOUTUBE_API_KEY` when Render asks. Do not commit the key or paste it into the website.
+4. Deploy the service and copy its public URL.
+5. Open the frontend and paste the Render URL into the Backend API field.
 
-## Important constraints
+Check `/health` on the deployed service. It should return JSON with `ok: true` and `youtube_key_configured: true`.
 
-- A URL alone does not grant access to private content, livestream chat history, or downloadable video.
-- YouTube live-chat access is limited to eligible live broadcasts and official API permissions.
-- Kick chat access requires the appropriate official integration and channel authorization.
-- Never ask users for platform passwords or session cookies.
-- Analyze content you own or have permission to use.
-- GitHub Pages hosts the frontend; a separate backend/worker is needed for analysis jobs.
+## Test
 
-## Run
+Use a currently-live public YouTube broadcast with chat enabled. Paste its URL into the app and run the analysis. The API endpoint is `POST /analyze/youtube-live`.
 
-Open `index.html` in a browser, or publish the repository with GitHub Pages.
+## Important limitations
 
-## Roadmap
-
-- [x] Mobile-first Arabic interface
-- [x] YouTube/Kick URL recognition and basic validation
-- [ ] Backend API and job status
-- [ ] Authorized YouTube live-chat connector
-- [ ] Authorized Kick chat connector
-- [ ] Audio/transcript analysis
-- [ ] Highlight scoring and timestamp results
-- [ ] Open original video at the selected timestamp
+- The YouTube API only provides the live chat while the broadcast is active; ended streams cannot be analyzed through this live-chat endpoint.
+- The first scoring engine detects chat-density spikes. It does not yet analyze speech, audio, or video semantics.
+- Kick integration is not implemented yet.
+- The service cannot be considered live-tested until it is deployed with a valid API key and tested against an active broadcast.
+- Use only content you own or are authorized to analyze. Never enter platform passwords or session cookies.
