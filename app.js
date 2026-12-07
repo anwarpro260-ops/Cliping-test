@@ -5,7 +5,7 @@ const message = document.getElementById("form-message");
 function detectPlatform(rawUrl) {
   let parsed;
   try { parsed = new URL(rawUrl.trim()); } catch { return null; }
-  const host = parsed.hostname.toLowerCase().replace(/^www\\./, "");
+    const host = parsed.hostname.toLowerCase().replace("www.", "");
   if (["youtube.com", "m.youtube.com", "youtu.be", "youtube-nocookie.com"].includes(host)) return "YouTube";
   if (host === "kick.com" || host.endsWith(".kick.com")) return "Kick";
   return null;
