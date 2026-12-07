@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--bg:#10121a;--panel:#191d29;--line:#2b3142;--text:#f4f5fb;--muted:#a5acc0;--accent:#9a7bff;--accent2:#6f54df}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#282044 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+.shell{width:min(100% - 32px,720px);margin:0 auto;padding:26px 0 32px}
+.topbar{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--accent),#5940c7);font-size:24px}
+h1,h2,h3,p{margin-top:0}h1{font-size:18px;margin:0;direction:ltr;text-align:right}
+.eyebrow{font-size:11px;color:#b9aaff;letter-spacing:.08em;margin:0 0 2px}
+.version,.tag{font-size:11px;color:#d0c7ff;border:1px solid #514477;border-radius:999px;padding:3px 9px;margin-inline-start:auto}
+.intro{padding:42px 2px 24px}.intro h2{font-size:clamp(25px,6vw,37px);line-height:1.35;max-width:620px;margin:8px 0 12px}
+.muted,p{color:var(--muted)}
+.panel{background:rgba(25,29,41,.94);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0}
+label{display:block;font-weight:700;margin-bottom:10px}
+input{width:100%;padding:15px 13px;border-radius:12px;border:1px solid #3a4054;background:#10131c;color:var(--text);font-size:15px;direction:ltr;text-align:left;outline:none}
+input:focus{border-color:var(--accent)}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--accent),var(--accent2));color:white;font-weight:800;font-size:15px}
+button:active{transform:scale(.99)}
+.form-message{font-size:13px;margin:12px 0 0;min-height:24px}.form-message.error{color:#ff9b9b}.form-message.success{color:#a8edc0}
+.section-heading{display:flex;align-items:center;gap:10px}.section-heading h3{margin:0;font-size:18px}
+.workflow ol{list-style:none;padding:0;margin:18px 0 0}.workflow li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.workflow li>span{font-size:12px;color:#b9aaff;font-weight:800;padding-top:2px}.workflow strong{display:block}
+.workflow p{font-size:13px;margin:2px 0 0}
+.notice{border:1px solid #65502c;background:#282216;border-radius:16px;padding:16px;margin-top:18px}
+.notice strong{color:#ffdc91;font-size:14px}.notice p{font-size:13px;margin:5px 0 0;color:#d1c5a9}
+footer{text-align:center;color:#697187;font-size:12px;padding-top:28px}
+@media(min-width:600px){.shell{padding-top:38px}.panel{padding:24px}.intro{padding-top:54px}}
