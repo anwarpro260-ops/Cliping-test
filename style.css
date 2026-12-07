@@ -24,3 +24,10 @@ button:active{transform:scale(.99)}
 .notice strong{color:#ffdc91;font-size:14px}.notice p{font-size:13px;margin:5px 0 0;color:#d1c5a9}
 footer{text-align:center;color:#697187;font-size:12px;padding-top:28px}
 @media(min-width:600px){.shell{padding-top:38px}.panel{padding:24px}.intro{padding-top:54px}}
+.hint{font-size:12px;color:#9da6bc;margin:7px 0 14px}
+.results h3{margin-top:0}
+.clip-card{padding:14px 0;border-top:1px solid var(--line)}
+.clip-card strong{font-size:17px;color:#c6b8ff;direction:ltr;display:block;text-align:right}
+.clip-card p{font-size:13px;margin:5px 0 9px}
+.clip-card a{color:#c6b8ff;font-size:13px}
+button:disabled{opacity:.65}
