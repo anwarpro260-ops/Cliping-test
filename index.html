@@ -4,14 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10121a"><title>AI Clips Finder</title><link rel="stylesheet" href="style.css">
 </head>
 <body><main class="shell">
-<header class="topbar"><div class="brand-mark">✦</div><div><p class="eyebrow">محرك تجريبي حقيقي</p><h1>AI Clips Finder</h1></div><span class="version">v0.2</span></header>
-<section class="intro"><p class="eyebrow">YouTube Live · Chat Analysis</p><h2>دخل رابط البث المباشر واكتشف فين تزاد التفاعل.</h2><p class="muted">غادي نحللو رسائل الشات المتاحة ونرجعو لك توقيتات اللقطات المرشحة.</p></section>
+<header class="topbar"><div class="brand-mark">✦</div><div><p class="eyebrow">LIVE HIGHLIGHT DETECTOR</p><h1>AI Clips Finder</h1></div><span class="version">BETA</span></header>
+<section class="intro"><p class="eyebrow">من البث المباشر إلى أفضل اللحظات</p><h2>لقط أفضل لحظات اللايف بلا ما تتفرج فيه كامل.</h2><p class="muted">دخل رابط البث، وخلي المحرك يقلب على فترات التفاعل القوي ويعطيك التوقيتات المرشحة.</p></section>
 <section class="panel">
-<label for="api-url">رابط محرك التحليل (Backend API)</label><input id="api-url" type="url" placeholder="https://your-service.onrender.com" inputmode="url"><p class="hint">حط رابط الخدمة من بعد نشر Backend على Render.</p>
-<label for="video-url">رابط YouTube Live</label><input id="video-url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=...">
-<button id="analyze-button" type="button">حلّل الشات واكتشف الكليبات</button><p id="form-message" class="form-message" role="status" aria-live="polite">خاص Backend يكون منشور ومربوط بمفتاح YouTube API.</p>
+<div class="platform-heading"><h3>اختار المنصة</h3><span class="live-dot">● LIVE</span></div>
+<div class="platforms"><label class="platform active"><input type="radio" name="platform" value="youtube" checked><span class="platform-icon">▶</span><span><strong>YouTube</strong><small>متاح للتحليل التجريبي</small></span></label><label class="platform disabled"><input type="radio" name="platform" value="kick" disabled><span class="platform-icon kick">K</span><span><strong>Kick</strong><small>الربط قيد التطوير</small></span></label></div>
+<label for="api-url">Backend API URL</label><input id="api-url" type="url" placeholder="https://your-api.example.com" inputmode="url"><p class="hint">رابط خادم التحليل بعد نشره. ما تحطش API Key هنا.</p>
+<label for="video-url">رابط البث المباشر</label><input id="video-url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=...">
+<button id="analyze-button" type="button">اكتشف اللقطات المرشحة <span>↗</span></button><p id="form-message" class="form-message" role="status" aria-live="polite">خاص خادم التحليل يكون منشور ومربوط بمفتاح YouTube API.</p>
 </section>
-<section id="results" class="panel results" hidden><h3>اللقطات المرشحة</h3><div id="results-list"></div></section>
-<section class="notice"><strong>حدود النسخة الحالية</strong><p>هاد المحرك كيحلل كثافة الشات ديال YouTube Live النشيط فقط. مازال ما كاينش تحليل الصوت أو فهم الفيديو، وKick مازال ما مربوطش. ما تدخل حتى كلمة سر أو cookies.</p></section>
-<footer>AI Clips Finder · Experimental build</footer>
+<section id="results" class="panel results" hidden><div class="section-heading"><h3>اللقطات المرشحة</h3><span class="result-count" id="result-count"></span></div><div id="results-list"></div></section>
+<section class="notice"><strong>معلومات مهمة على النسخة الحالية</strong><p>YouTube: كنحللو كثافة الشات ديال البث النشيط. Kick مازال ما مربوطش. تحليل الصوت والصورة مازال مرحلة لاحقة. ما تدخلش كلمات السر أو cookies ديال المنصات.</p></section>
+<footer>AI Clips Finder · نسخة تجريبية</footer>
 </main><script src="app.js"></script></body></html>
