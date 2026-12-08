@@ -1,14 +1,31 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10121a"><title>AI Clips Finder</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10121a">
+<title>AI Clips Finder</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1018;--panel:#171c28;--line:#2a3346;--text:#f4f6ff;--muted:#9ba6bc;--accent:#9c83ff;--green:#55d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -5%,#302452 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+.shell{width:min(100% - 30px,740px);margin:auto;padding:24px 0 38px}.topbar{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#a68bff,#6145cf);font-size:25px}h1{font-size:18px;margin:0;direction:ltr;text-align:right}.eyebrow{font-size:11px;color:#b9aaff;letter-spacing:.08em;margin:0 0 3px}.version{font-size:10px;color:#d6ccff;border:1px solid #514477;border-radius:999px;padding:3px 10px;margin-inline-start:auto}
+.intro{padding:40px 2px 22px}.intro h2{font-size:clamp(26px,6vw,39px);line-height:1.35;margin:8px 0 12px;max-width:640px}.muted,p{color:var(--muted)}.panel{background:rgba(23,28,40,.96);border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0}
+.platform-heading,.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.platform-heading h3,.section-heading h3{font-size:17px;margin:0 0 13px}.live-dot{font-size:10px;color:var(--green);margin-bottom:12px}.platforms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.platform{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #394258;border-radius:14px;background:#111621;cursor:pointer}.platform.active{border-color:#9278ff;background:#211d35}.platform.disabled{opacity:.5;cursor:not-allowed}.platform input{accent-color:#9c83ff;width:16px;height:16px}.platform-icon{width:32px;height:32px;border-radius:10px;background:#29223e;display:grid;place-items:center;color:#c9baff;font-weight:900}.platform-icon.kick{background:#18352c;color:#67e4a5}.platform strong,.platform small{display:block}.platform small{font-size:11px;color:var(--muted)}
+label[for]{display:block;font-weight:700;margin:13px 0 8px}input[type=url]{width:100%;padding:14px 13px;border-radius:12px;border:1px solid #3a4359;background:#0e131d;color:var(--text);font-size:14px;direction:ltr;text-align:left;outline:none}input[type=url]:focus{border-color:var(--accent)}.hint{font-size:12px;color:#9da6bc;margin:6px 0 13px}button{width:100%;margin-top:13px;padding:14px;border:0;border-radius:12px;background:linear-gradient(110deg,#a18aff,#6548d5);color:white;font-weight:800;font-size:15px;cursor:pointer}button:disabled{opacity:.6}.form-message{font-size:13px;margin:12px 0 0;min-height:24px}.form-message.error{color:#ff9b9b}.form-message.success{color:#9be9be}
+.results h3{margin:0}.result-count{font-size:11px;color:#c6b8ff}.clip-card{padding:15px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}.clip-time{min-width:116px;font-size:14px;font-weight:800;color:#c8baff;direction:ltr;text-align:center;background:#26213a;padding:8px;border-radius:10px}.clip-info{flex:1;min-width:0}.clip-info p{font-size:12px;margin:2px 0 5px}.clip-info a{color:#c8baff;font-size:12px;text-decoration:none}.score{font-size:12px;color:var(--green);white-space:nowrap}.notice{border:1px solid #5b4b2c;background:#241f16;border-radius:16px;padding:15px;margin-top:18px}.notice strong{color:#ffdc91;font-size:14px}.notice p{font-size:12px;margin:5px 0 0;color:#d1c5a9}footer{text-align:center;color:#697187;font-size:12px;padding-top:25px}
+@media(max-width:430px){.panel{padding:15px}.clip-card{align-items:flex-start;flex-wrap:wrap}.clip-time{min-width:105px}.score{margin-inline-start:auto}}
+</style>
 </head>
-<body><main class="shell">
+<body>
+<main class="shell">
 <header class="topbar"><div class="brand-mark">✦</div><div><p class="eyebrow">LIVE HIGHLIGHT DETECTOR</p><h1>AI Clips Finder</h1></div><span class="version">BETA</span></header>
 <section class="intro"><p class="eyebrow">من البث المباشر إلى أفضل اللحظات</p><h2>لقط أفضل لحظات اللايف بلا ما تتفرج فيه كامل.</h2><p class="muted">دخل رابط البث، وخلي المحرك يقلب على فترات التفاعل القوي ويعطيك التوقيتات المرشحة.</p></section>
 <section class="panel">
 <div class="platform-heading"><h3>اختار المنصة</h3><span class="live-dot">● LIVE</span></div>
-<div class="platforms"><label class="platform active"><input type="radio" name="platform" value="youtube" checked><span class="platform-icon">▶</span><span><strong>YouTube</strong><small>متاح للتحليل التجريبي</small></span></label><label class="platform disabled"><input type="radio" name="platform" value="kick" disabled><span class="platform-icon kick">K</span><span><strong>Kick</strong><small>الربط قيد التطوير</small></span></label></div>
+<div class="platforms">
+<label class="platform active"><input type="radio" name="platform" value="youtube" checked><span class="platform-icon">▶</span><span><strong>YouTube</strong><small>متاح للتحليل التجريبي</small></span></label>
+<label class="platform disabled"><input type="radio" name="platform" value="kick" disabled><span class="platform-icon kick">K</span><span><strong>Kick</strong><small>الربط قيد التطوير</small></span></label>
+</div>
 <label for="api-url">Backend API URL</label><input id="api-url" type="url" placeholder="https://your-api.example.com" inputmode="url"><p class="hint">رابط خادم التحليل بعد نشره. ما تحطش API Key هنا.</p>
 <label for="video-url">رابط البث المباشر</label><input id="video-url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=...">
 <button id="analyze-button" type="button">اكتشف اللقطات المرشحة <span>↗</span></button><p id="form-message" class="form-message" role="status" aria-live="polite">خاص خادم التحليل يكون منشور ومربوط بمفتاح YouTube API.</p>
@@ -16,4 +33,40 @@
 <section id="results" class="panel results" hidden><div class="section-heading"><h3>اللقطات المرشحة</h3><span class="result-count" id="result-count"></span></div><div id="results-list"></div></section>
 <section class="notice"><strong>معلومات مهمة على النسخة الحالية</strong><p>YouTube: كنحللو كثافة الشات ديال البث النشيط. Kick مازال ما مربوطش. تحليل الصوت والصورة مازال مرحلة لاحقة. ما تدخلش كلمات السر أو cookies ديال المنصات.</p></section>
 <footer>AI Clips Finder · نسخة تجريبية</footer>
-</main><script src="app.js"></script></body></html>
+</main>
+<script>
+const apiInput=document.getElementById("api-url"),urlInput=document.getElementById("video-url"),button=document.getElementById("analyze-button"),message=document.getElementById("form-message"),results=document.getElementById("results"),resultsList=document.getElementById("results-list"),countLabel=document.getElementById("result-count");
+try{apiInput.value=localStorage.getItem("clips_api_url")||""}catch(e){}
+function showMessage(text,type=""){message.textContent=text;message.className="form-message "+type}
+function renderClips(data){
+ resultsList.replaceChildren();results.hidden=false;countLabel.textContent=(data.clips?.length||0)+" مقطع";
+ if(!data.clips||!data.clips.length){resultsList.textContent=data.message||"ما لقيناش لقطات مرشحة فالمعطيات المتاحة.";return}
+ for(const clip of data.clips){
+  const card=document.createElement("article");card.className="clip-card";
+  const time=document.createElement("div");time.className="clip-time";time.textContent=clip.start+" — "+clip.end;
+  const info=document.createElement("div");info.className="clip-info";
+  const detail=document.createElement("p");detail.textContent=clip.reason+" · "+(clip.chat_messages??0)+" تعليق";
+  const link=document.createElement("a");link.href="https://www.youtube.com/watch?v="+encodeURIComponent(data.video_id)+"&t="+clip.start_seconds+"s";link.target="_blank";link.rel="noopener";link.textContent="فتح اللقطة في YouTube ↗";
+  const score=document.createElement("span");score.className="score";score.textContent=(clip.score??0)+"/100";
+  info.append(detail,link);card.append(time,info,score);resultsList.append(card)
+ }
+ if(data.limitations){const note=document.createElement("p");note.className="hint";note.textContent=data.limitations.join(" ");resultsList.append(note)}
+}
+button.addEventListener("click",async()=>{
+ const platform=document.querySelector('input[name="platform"]:checked')?.value;
+ if(platform==="kick")return showMessage("ربط Kick مازال ما تبرمجش؛ النسخة الحالية كتدعم YouTube Live فقط.","error");
+ const api=apiInput.value.trim().replace(/\/$/,""),video=urlInput.value.trim();
+ if(!api||!video)return showMessage("دخل رابط Backend ورابط بث YouTube.","error");
+ try{new URL(api);new URL(video)}catch(e){return showMessage("تأكد من صحة الروابط.","error")}
+ try{localStorage.setItem("clips_api_url",api)}catch(e){}
+ button.disabled=true;button.textContent="كنحللو الشات...";results.hidden=true;showMessage("جاري الاتصال بمحرك التحليل وقراءة رسائل الشات...");
+ try{
+  const response=await fetch(api+"/analyze/youtube-live",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:video,window_seconds:60,max_results:2000})});
+  const data=await response.json();if(!response.ok)throw new Error(data.detail||"Backend request failed");
+  renderClips(data);showMessage("سالا التحليل. عدد الرسائل المقروءة: "+data.message_count,"success")
+ }catch(error){showMessage("ما قدرناش نكملو التحليل: "+error.message,"error")}
+ finally{button.disabled=false;button.innerHTML='اكتشف اللقطات المرشحة <span>↗</span>'}
+});
+</script>
+</body>
+</html>
